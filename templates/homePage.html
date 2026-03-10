@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alhaitham Inspired Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0d1117;
+      color: #e6e6e6;
+      min-height: 100vh;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+    }
+
+    .nav-left {
+      display: flex;
+      gap: 24px;
+      font-size: 15px;
+    }
+
+    .nav-left a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    .nav-left a:hover {
+      text-decoration: underline;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile {
+      background: #21262d;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      border: 1px solid #30363d;
+    }
+
+    .menu-btn {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .carousel-container {
+      position: relative;
+      height: 380px;
+      margin: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 500%; /* 5 slides uchun 100% * 5 */
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      width: 20%; /* 100% / 5 */
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .slide:nth-child(1) { background: linear-gradient(135deg, #1a3c34 0%, #0f2a24 100%); }
+    .slide:nth-child(2) { background: linear-gradient(135deg, #2a4c44 0%, #1f3a34 100%); }
+    .slide:nth-child(3) { background: linear-gradient(135deg, #3a5c54 0%, #2f4a44 100%); }
+    .slide:nth-child(4) { background: linear-gradient(135deg, #4a6c64 0%, #3f5a54 100%); }
+    .slide:nth-child(5) { background: linear-gradient(135deg, #5a7c74 0%, #4f6a64 100%); }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.4rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      font-size: 1.18rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      color: #b1b9c4;
+    }
+
+    .read-more {
+      color: #4ade80;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    .arrows {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 20px;
+      font-size: 2.2rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .arrow {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #4ade80;
+    }
+
+    .main-content {
+      padding: 0 20px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sections {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: #58a6ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .artworks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .artwork-box {
+      aspect-ratio: 1 / 1;
+      background: #2a6b52;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #2a6b52, #1e4d3b);
+    }
+
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-item {
+      background: #21262d;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .search-icon {
+      width: 24px;
+      height: 24px;
+      background: #30363d;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #8b949e;
+    }
+
+    .side-boxes {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-card {
+      background: #161b22;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #30363d;
+    }
+
+    .side-title {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #e6e6e6;
+    }
+
+    .side-text {
+      font-size: 0.96rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+
+    .view-more {
+      margin-top: 16px;
+      color: #58a6ff;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .sections {
+        flex-direction: column;
+      }
+      .carousel-container {
+        height: 320px;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="nav-left">
+      <a href="#">Home</a>
+      <a href="#" style="text-decoration:underline;">Search</a>
+      <a href="#">Explore</a>
+    </div>
+    <div class="nav-right">
+      <div class="profile">@aer.svg</div>
+      <div class="menu-btn">≡ Menu</div>
+    </div>
+  </div>
+
+  <div class="carousel-container">
+    <div class="slides">
+      <div class="slide">
+        <div class="hero-content">
+          <h1>Al-Haitham 1</h1>
+          <p>The current scribe of the Sumeru Akademiya, a man endowed with extraordinary intelligence and talent. He lives free — free from the searching eyes of ordinary people, anyway.</p>
+          <a href="#" class="read-more">Read More</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="hero-content">
+          <h1>Al-Haitham 2</h1>
+          <p>Description for slide 2. Additional details about the character or related content.</p>
+          <a href="#" class="read-more">Read More</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="hero-content">
+          <h1>Al-Haitham 3</h1>
+          <p>Description for slide 3. More information or lore.</p>
+          <a href="#" class="read-more">Read More</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="hero-content">
+          <h1>Al-Haitham 4</h1>
+          <p>Description for slide 4. Extended backstory.</p>
+          <a href="#" class="read-more">Read More</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="hero-content">
+          <h1>Al-Haitham 5</h1>
+          <p>Description for slide 5. Final details or tips.</p>
+          <a href="#" class="read-more">Read More</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrows">
+      <div class="arrow prev">‹</div>
+      <div class="arrow next">›</div>
+    </div>
+
+    <div class="carousel-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="sections">
+
+      <div class="section">
+        <div class="section-title">Artworks ></div>
+        <div class="artworks-grid">
+          <div class="artwork-box"></div>
+          <div class="artwork-box"></div>
+        </div>
+        <div class="view-more">View More</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Recent Searches</div>
+        <div class="recent-list">
+          <div class="search-item"><span class="search-icon">Q</span> Alhaitham x Kaveh</div>
+          <div class="search-item"><span class="search-icon">Q</span> Haikaveh</div>
+          <div class="search-item"><span class="search-icon">Q</span> Alhaitham build</div>
+          <div class="search-item"><span class="search-icon">Q</span> Alhaitham abs</div>
+          <div class="search-item"><span class="search-icon">Q</span> Alhaitham cosplay</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="side-boxes">
+          <div class="side-card">
+            <div class="side-title">Dendro Element</div>
+            <div class="side-text">Dendro is one of the seven elements, its associated Archon is Rukkhadevata, whose domain is Sumeru.</div>
+          </div>
+          <div class="side-card">
+            <div class="side-title">Sumeru</div>
+            <div class="side-text">Sumeru is one of the seven regions of Teyvat. It is the region that worships Lesser Lord Kusanali, the Dendro Archon.</div>
+          </div>
+          <div class="side-card">
+            <div class="side-title">Haravatat</div>
+            <div class="side-text">Haravatat is one of the six Darshans in Sumeru Akademiya. It is specialized in semantics, linguistics, and ancient runes studies.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelector('.slides');
+    const dots = document.querySelectorAll('.dot');
+    const prevArrow = document.querySelector('.prev');
+    const nextArrow = document.querySelector('.next');
+    let currentIndex = 0;
+    const totalSlides = 5; // Suratlar soni
+
+    function updateCarousel() {
+      slides.style.transform = `translateX(-${currentIndex * (100 / totalSlides)}%)`;
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentIndex);
+      });
+    }
+
+    prevArrow.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    });
+
+    nextArrow.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateCarousel();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentIndex = index;
+        updateCarousel();
+      });
+    });
+
+    // Django uchun: Agar bu template bo'lsa, JS ni alohida faylga o'tkazib, {% static 'js/carousel.js' %} orqali yuklash mumkin
+    // Hozircha inline saqlangan, chunki so'rovda shu HTML ichida bo'lishi kerak deyilgan
+  </script>
+
+</body>
+</html>
